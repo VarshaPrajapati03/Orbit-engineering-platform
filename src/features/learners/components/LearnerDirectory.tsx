@@ -1,7 +1,21 @@
+import { useState } from "react";
 import { learners } from "../data/learnersData";
 import { Search, MoreHorizontal } from "lucide-react";
 
 function LearnerDirectory() {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // creating the filtered learner list
+  const filteredLearners = learners.filter((learner) => {
+    const query = searchQuery.toLowerCase().trim();
+
+    return (
+      learner.name.toLowerCase().includes(query) ||
+      learner.email.toLowerCase().includes(query) ||
+      learner.department.toLowerCase().includes(query)
+    );
+  });
+
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       {/* Header */}
@@ -24,6 +38,8 @@ function LearnerDirectory() {
             type="text"
             placeholder="Search learners..."
             className="w-full rounded-xl border border-slate-200 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
           />
         </div>
       </div>
@@ -43,7 +59,7 @@ function LearnerDirectory() {
           </thead>
 
           <tbody className="divide-y divide-slate-100">
-            {learners.map((learner) => (
+            {filteredLearners.map((learner) => (
               <tr key={learner.id} className="transition hover:bg-slate-50">
                 {/* Learner */}
                 <td className="whitespace-nowrap px-6 py-4">
@@ -125,7 +141,7 @@ function LearnerDirectory() {
       {/* Footer */}
       <div className="border-t border-slate-100 px-6 py-4">
         <p className="text-sm text-slate-500">
-          Showing {learners.length} learners
+          Showing {filteredLearners.length} of {learners.length} learners
         </p>
       </div>
     </div>
