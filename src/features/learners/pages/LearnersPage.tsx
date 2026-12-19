@@ -1,4 +1,5 @@
 import LearnerStats from "../components/LearnerStats";
+import LearnerDirectory from "../components/LearnerDirectory";
 
 function LearnersPage() {
   return (
@@ -23,16 +24,8 @@ function LearnersPage() {
       {/* Learner Statistics */}
       <LearnerStats />
 
-      {/* Learner Directory - Coming Next */}
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-        <h2 className="text-lg font-semibold text-slate-800">
-          Learner Directory
-        </h2>
-
-        <p className="mt-2 text-sm text-slate-500">
-          The learner directory, search, and filters will be implemented next.
-        </p>
-      </div>
+      {/* Learner Directory */}
+      <LearnerDirectory />
     </div>
   );
 }
