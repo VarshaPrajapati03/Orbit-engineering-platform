@@ -1,48 +1,6 @@
 import { CalendarDays, Clock3, Users, Video, Code2 } from "lucide-react";
 
-type Session = {
-  id: number;
-  title: string;
-  category: string;
-  date: string;
-  time: string;
-  facilitator: string;
-  participants: number;
-  type: "Live Workshop" | "Virtual Session";
-};
-
-const upcomingSessions: Session[] = [
-  {
-    id: 1,
-    title: "Advanced React Patterns",
-    category: "Frontend Development",
-    date: "Dec 16, 2026",
-    time: "10:00 AM – 11:30 AM",
-    facilitator: "Alex Morgan",
-    participants: 18,
-    type: "Live Workshop",
-  },
-  {
-    id: 2,
-    title: "Node.js & API Development",
-    category: "Backend Development",
-    date: "Dec 17, 2026",
-    time: "02:00 PM – 03:30 PM",
-    facilitator: "Sarah Johnson",
-    participants: 24,
-    type: "Virtual Session",
-  },
-  {
-    id: 3,
-    title: "SQL Performance Optimization",
-    category: "Database Engineering",
-    date: "Dec 19, 2026",
-    time: "11:00 AM – 12:00 PM",
-    facilitator: "David Wilson",
-    participants: 15,
-    type: "Virtual Session",
-  },
-];
+import { upcomingSessions } from "../../data/dashboardData";
 
 function UpcomingSessions() {
   return (
@@ -52,6 +10,7 @@ function UpcomingSessions() {
         <h2 className="text-lg font-semibold text-slate-900">
           Upcoming Sessions
         </h2>
+
         <p className="mt-1 text-sm text-slate-500">
           Scheduled technical learning and development sessions
         </p>
@@ -104,6 +63,7 @@ function UpcomingSessions() {
             {/* Facilitator */}
             <div className="mt-5 border-t border-slate-100 pt-4">
               <p className="text-xs text-slate-400">Facilitator</p>
+
               <p className="mt-1 text-sm font-medium text-slate-700">
                 {session.facilitator}
               </p>

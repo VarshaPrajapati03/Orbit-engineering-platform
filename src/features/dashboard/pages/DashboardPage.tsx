@@ -2,89 +2,9 @@ import LearningActivityChart from "./components/LearningActivityChart";
 import SkillsDistributionChart from "./components/SkillsDistributionChart";
 import RecentActivity from "./components/RecentActivity";
 import UpcomingSessions from "./components/UpcomingSessions";
+import StatCard from "./components/statCard";
 
-import {
-  Users,
-  BookOpenCheck,
-  Target,
-  Award,
-  TrendingUp,
-  ArrowUpRight,
-  type LucideIcon,
-} from "lucide-react";
-
-type StatCardProps = {
-  title: string;
-  value: string;
-  change: string;
-  description: string;
-  icon: LucideIcon;
-};
-
-function StatCard({
-  title,
-  value,
-  change,
-  description,
-  icon: Icon,
-}: StatCardProps) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-            {value}
-          </h2>
-        </div>
-
-        <div className="rounded-xl bg-violet-50 p-3 text-violet-600">
-          <Icon size={22} />
-        </div>
-      </div>
-
-      <div className="mt-5 flex items-center gap-2">
-        <span className="flex items-center gap-1 text-sm font-semibold text-emerald-600">
-          <TrendingUp size={15} />
-          {change}
-        </span>
-
-        <span className="text-sm text-slate-400">{description}</span>
-      </div>
-    </div>
-  );
-}
-
-const dashboardStats: StatCardProps[] = [
-  {
-    title: "Total Learners",
-    value: "248",
-    change: "+12.5%",
-    description: "vs. last month",
-    icon: Users,
-  },
-  {
-    title: "Active Learning Paths",
-    value: "36",
-    change: "+8.2%",
-    description: "vs. last month",
-    icon: BookOpenCheck,
-  },
-  {
-    title: "Completion Rate",
-    value: "78.5%",
-    change: "+5.4%",
-    description: "vs. last month",
-    icon: Target,
-  },
-  {
-    title: "Avg. Assessment Score",
-    value: "86.2%",
-    change: "+3.8%",
-    description: "vs. last month",
-    icon: Award,
-  },
-];
+import { dashboardStats } from "../data/dashboardData";
 
 function DashboardPage() {
   return (
@@ -95,6 +15,7 @@ function DashboardPage() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Executive Dashboard
           </h1>
+
           <p className="mt-1 text-sm text-slate-500">
             Monitor engineering development, learning progress and performance.
           </p>

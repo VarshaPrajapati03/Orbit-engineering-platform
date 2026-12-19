@@ -1,60 +1,9 @@
 import { CheckCircle2, Clock3, FileCheck2 } from "lucide-react";
 
-type Activity = {
-  id: number;
-  name: string;
-  initials: string;
-  activity: string;
-  detail: string;
-  time: string;
-  status: "Completed" | "In Progress" | "Submitted";
-  color: string;
-};
+import type { ActivityStatus } from "../../types/dashboard.types";
+import { activities } from "../../data/dashboardData";
 
-const activities: Activity[] = [
-  {
-    id: 1,
-    name: "Alex Morgan",
-    initials: "AM",
-    activity: "Completed a learning path",
-    detail: "Advanced React Development",
-    time: "10 minutes ago",
-    status: "Completed",
-    color: "bg-violet-100 text-violet-700",
-  },
-  {
-    id: 2,
-    name: "Sarah Johnson",
-    initials: "SJ",
-    activity: "Submitted an assessment",
-    detail: "JavaScript Fundamentals",
-    time: "35 minutes ago",
-    status: "Submitted",
-    color: "bg-blue-100 text-blue-700",
-  },
-  {
-    id: 3,
-    name: "David Wilson",
-    initials: "DW",
-    activity: "Started a learning path",
-    detail: "Node.js Backend Development",
-    time: "1 hour ago",
-    status: "In Progress",
-    color: "bg-emerald-100 text-emerald-700",
-  },
-  {
-    id: 4,
-    name: "Emily Davis",
-    initials: "ED",
-    activity: "Completed an assessment",
-    detail: "SQL & Database Management",
-    time: "2 hours ago",
-    status: "Completed",
-    color: "bg-amber-100 text-amber-700",
-  },
-];
-
-function getStatusIcon(status: Activity["status"]) {
+function getStatusIcon(status: ActivityStatus) {
   switch (status) {
     case "Completed":
       return <CheckCircle2 size={14} />;
@@ -75,6 +24,7 @@ function RecentActivity() {
           <h2 className="text-lg font-semibold text-slate-900">
             Recent Activity
           </h2>
+
           <p className="mt-1 text-sm text-slate-500">
             Latest learner updates across the platform
           </p>
