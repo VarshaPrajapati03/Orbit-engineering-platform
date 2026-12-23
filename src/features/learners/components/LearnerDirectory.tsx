@@ -4,17 +4,35 @@ import { Search, MoreHorizontal } from "lucide-react";
 
 function LearnerDirectory() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
 
   // creating the filtered learner list
+
   const filteredLearners = learners.filter((learner) => {
     const query = searchQuery.toLowerCase().trim();
 
-    return (
+    const matchesSearch =
       learner.name.toLowerCase().includes(query) ||
       learner.email.toLowerCase().includes(query) ||
-      learner.department.toLowerCase().includes(query)
-    );
+      learner.department.toLowerCase().includes(query);
+
+    const matchesDepartment =
+      departmentFilter === "All" || learner.department === departmentFilter;
+
+    const matchesStatus =
+      statusFilter === "All" || learner.status === statusFilter;
+
+    return matchesSearch && matchesDepartment && matchesStatus;
   });
+
+  // Creating department options dynamically
+  const departments = [
+    "All",
+    ...Array.from(
+      new Set(learners.map((learner) => learner.department)),
+    ).sort(),
+  ];
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -28,8 +46,8 @@ function LearnerDirectory() {
             View and manage all registered learners.
           </p>
         </div>
-
-        <div className="relative w-full sm:max-w-xs">
+        {/* Search */}
+        <div className="relative w-full sm:w-56">
           <Search
             size={18}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
@@ -42,6 +60,30 @@ function LearnerDirectory() {
             onChange={(event) => setSearchQuery(event.target.value)}
           />
         </div>
+        {/* Department Filter */}
+        <select
+          value={departmentFilter}
+          onChange={(event) => setDepartmentFilter(event.target.value)}
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-violet-400"
+        >
+          {departments.map((department) => (
+            <option key={department} value={department}>
+              {department === "All" ? "All Departments" : department}
+            </option>
+          ))}
+        </select>
+
+        {/* Status Filter */}
+        <select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600 outline-none focus:border-violet-400"
+        >
+          <option value="All">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="At Risk">At Risk</option>
+          <option value="Completed">Completed</option>
+        </select>
       </div>
 
       {/* Table */}
