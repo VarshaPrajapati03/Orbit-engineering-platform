@@ -1,11 +1,21 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Mail, CalendarDays, Briefcase } from "lucide-react";
 import { learners } from "../data/learnersData";
+import EnrolledCourses from "../components/EnrolledCourses";
+import { learnerCourses } from "../data/learnerCoursesData";
 
 function LearnerProfilePage() {
   const { learnerId } = useParams();
 
   const learner = learners.find((item) => item.id === learnerId);
+  const courses = learner
+    ? learnerCourses.filter((course) => course.learnerId === learner.id)
+    : [];
+
+  const completedCourses = courses.filter(
+    (course) => course.status === "Completed",
+  ).length;
+  const totalCourses = courses.length;
 
   if (!learner) {
     return (
@@ -84,6 +94,55 @@ function LearnerProfilePage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Learning Overview */}
+      <div>
+        <h2 className="mb-4 text-lg font-semibold text-gray-900">
+          Learning Overview
+        </h2>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-xl border border-gray-200 bg-white p-5">
+            <p className="text-sm text-gray-500">Learning Progress</p>
+            <h3 className="mt-2 text-2xl font-bold text-gray-900">
+              {learner.learningProgress}%
+            </h3>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-gray-100">
+              <div
+                className="h-full rounded-full bg-indigo-600"
+                style={{ width: `${learner.learningProgress}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-gray-200 bg-white p-5">
+            <p className="text-sm text-gray-500">Courses Completed</p>
+            <h3 className="mt-2 text-2xl font-bold text-gray-900">
+              {completedCourses}/{totalCourses}
+            </h3>
+            <p className="mt-2 text-xs text-gray-400">Courses completed</p>
+          </div>
+
+          <div className="rounded-xl border border-gray-200 bg-white p-5">
+            <p className="text-sm text-gray-500">Average Assessment Score</p>
+            <h3 className="mt-2 text-2xl font-bold text-gray-900">
+              {learner.averageScore}%
+            </h3>
+            <p className="mt-2 text-xs text-gray-400">
+              Overall assessment performance
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-gray-200 bg-white p-5">
+            <p className="text-sm text-gray-500">Learning Status</p>
+            <h3 className="mt-2 text-2xl font-bold text-gray-900">
+              {learner.status}
+            </h3>
+            <p className="mt-2 text-xs text-gray-400">Current learner status</p>
+          </div>
+        </div>
+        <EnrolledCourses courses={courses} />
       </div>
     </div>
   );
