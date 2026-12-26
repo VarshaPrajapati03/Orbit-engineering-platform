@@ -11,6 +11,10 @@ const LearnersPage = lazy(
   () => import("../features/learners/pages/LearnersPage"),
 );
 
+const LearnerProfilePage = lazy(
+  () => import("../features/learners/pages/LearnerProfilePage"),
+);
+
 const AssessmentsPage = lazy(
   () => import("../features/assessments/pages/AssessmentPage"),
 );
@@ -32,6 +36,7 @@ export default function AppRouter() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/learners" element={<LearnersPage />} />
+          <Route path="/learners/:learnerId" element={<LearnerProfilePage />} />
           <Route path="/assessments" element={<AssessmentsPage />} />
           <Route path="/ai-assistant" element={<AIAssistantPage />} />
         </Route>

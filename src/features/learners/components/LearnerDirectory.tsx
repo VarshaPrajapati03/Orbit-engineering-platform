@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { learners } from "../data/learnersData";
 import { Search, MoreHorizontal } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function LearnerDirectory() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [departmentFilter, setDepartmentFilter] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
 
   // creating the filtered learner list
@@ -25,6 +26,13 @@ function LearnerDirectory() {
 
     return matchesSearch && matchesDepartment && matchesStatus;
   });
+
+  //   Adding "Clear filters" functionality
+  const clearFilters = () => {
+    setSearchQuery("");
+    setDepartmentFilter("All");
+    setStatusFilter("All");
+  };
 
   // Creating department options dynamically
   const departments = [
@@ -85,6 +93,14 @@ function LearnerDirectory() {
           <option value="Completed">Completed</option>
         </select>
       </div>
+      {/* Adding Clear Filters button */}
+      <button
+        type="button"
+        onClick={clearFilters}
+        className="whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium text-violet-600 transition hover:bg-violet-50"
+      >
+        Clear filters
+      </button>
 
       {/* Table */}
       <div className="overflow-x-auto">
@@ -101,81 +117,112 @@ function LearnerDirectory() {
           </thead>
 
           <tbody className="divide-y divide-slate-100">
-            {filteredLearners.map((learner) => (
-              <tr key={learner.id} className="transition hover:bg-slate-50">
-                {/* Learner */}
-                <td className="whitespace-nowrap px-6 py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-sm font-semibold text-violet-700">
-                      {learner.avatar}
+            {filteredLearners.length > 0 ? (
+              filteredLearners.map((learner) => (
+                <tr key={learner.id} className="transition hover:bg-slate-50">
+                  {/* Learner */}
+                  <td className="whitespace-nowrap px-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-sm font-semibold text-violet-700">
+                        {learner.avatar}
+                      </div>
+
+                      <div>
+                        <p className="text-sm font-semibold text-slate-800">
+                          <Link
+                            to={`/learners/${learner.id}`}
+                            className="font-medium text-gray-900 hover:text-indigo-600 hover:underline"
+                          >
+                            {learner.name}
+                          </Link>
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {learner.email}
+                        </p>
+                      </div>
                     </div>
+                  </td>
 
-                    <div>
-                      <p className="text-sm font-semibold text-slate-800">
-                        {learner.name}
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        {learner.email}
-                      </p>
+                  {/* Department */}
+                  <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
+                    {learner.department}
+                  </td>
+
+                  {/* Progress */}
+                  <td className="min-w-[180px] px-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
+                        <div
+                          className="h-full rounded-full bg-violet-600"
+                          style={{
+                            width: `${learner.learningProgress}%`,
+                          }}
+                        />
+                      </div>
+
+                      <span className="text-xs font-semibold text-slate-600">
+                        {learner.learningProgress}%
+                      </span>
                     </div>
-                  </div>
-                </td>
+                  </td>
 
-                {/* Department */}
-                <td className="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
-                  {learner.department}
-                </td>
+                  {/* Score */}
+                  <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-700">
+                    {learner.averageScore}%
+                  </td>
 
-                {/* Progress */}
-                <td className="min-w-[180px] px-6 py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className="h-full rounded-full bg-violet-600"
-                        style={{
-                          width: `${learner.learningProgress}%`,
-                        }}
-                      />
-                    </div>
-
-                    <span className="text-xs font-semibold text-slate-600">
-                      {learner.learningProgress}%
+                  {/* Status */}
+                  <td className="whitespace-nowrap px-6 py-4">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                        learner.status === "Active"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : learner.status === "At Risk"
+                            ? "bg-amber-50 text-amber-700"
+                            : "bg-blue-50 text-blue-700"
+                      }`}
+                    >
+                      {learner.status}
                     </span>
+                  </td>
+
+                  {/* Action */}
+                  <td className="px-6 py-4">
+                    <button
+                      type="button"
+                      aria-label={`More actions for ${learner.name}`}
+                      className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                    >
+                      <MoreHorizontal size={19} />
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={6} className="px-6 py-16 text-center">
+                  <div className="flex flex-col items-center">
+                    <Search size={28} className="text-slate-300" />
+
+                    <h3 className="mt-3 text-sm font-semibold text-slate-800">
+                      No learners found
+                    </h3>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                      Try adjusting your search on filters.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={clearFilters}
+                      className="mt-4 text-sm font-semibold text-violet-600 hover:text-violet-700"
+                    >
+                      Clear all filters
+                    </button>
                   </div>
-                </td>
-
-                {/* Score */}
-                <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-700">
-                  {learner.averageScore}%
-                </td>
-
-                {/* Status */}
-                <td className="whitespace-nowrap px-6 py-4">
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                      learner.status === "Active"
-                        ? "bg-emerald-50 text-emerald-700"
-                        : learner.status === "At Risk"
-                          ? "bg-amber-50 text-amber-700"
-                          : "bg-blue-50 text-blue-700"
-                    }`}
-                  >
-                    {learner.status}
-                  </span>
-                </td>
-
-                {/* Action */}
-                <td className="px-6 py-4">
-                  <button
-                    type="button"
-                    aria-label={`More actions for ${learner.name}`}
-                    className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                  >
-                    <MoreHorizontal size={19} />
-                  </button>
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
